@@ -9,6 +9,7 @@ namespace Ex04.Menus.Interfaces
     internal class MainMenu  
     {
         private readonly MenuItem m_RootMenu;
+
         public MainMenu(MenuItem rootMenu)
         {
             m_RootMenu = rootMenu;
