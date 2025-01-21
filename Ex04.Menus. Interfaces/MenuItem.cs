@@ -6,29 +6,23 @@ using System.Threading.Tasks;
 
 namespace Ex04.Menus.Interfaces
 {
-    internal class MenuItem : IMenuItemAction
+    internal class MenuItem : IMenuItem
     {
-        string m_NameOfItem;
-        bool m_Ismenu;
+        private string m_Name;
+        private int m_Depth;
+        private List<MenuItem> m_MenuItems = new List<MenuItem>();
+        private Action m_Action; // pointer to function
 
-        public MenuItem(string title)
+        public MenuItem(string i_Name, Action i_Action, int i_Depth)
         {
-            m_NameOfItem = title;
+            m_Name = i_Name;
+            m_Action = i_Action;
+            m_Depth = i_Depth;
         }
 
-        public void Show()
+        public void Execute()
         {
-            Console.WriteLine($"** {Title} **");
-            foreach(MenuItem menuItem in m_SubMenuItems) 
-            {
-                menuItem.Show();
-            }
-            Console.WriteLine("0. Back");
-        }
-
-        void IMenuAction.Execute()
-        {
-
+            m_Action?.Invoke();
         }
     }
 }

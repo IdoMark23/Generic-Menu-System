@@ -8,22 +8,24 @@ namespace Ex04.Menus.Interfaces
 {
     internal class MainMenu  
     {
-        private readonly MenuItem m_RootMenu;
-
-        public MainMenu(MenuItem rootMenu)
+        private string m_Title;
+        private List<MenuItem> m_MenuItems = new List<MenuItem>();
+        private int m_Depth = 0;
+        MainMenu(string i_Ttitle) 
         {
-            m_RootMenu = rootMenu;
+            m_Title = i_Ttitle;
+        }
+        public void AddMenuItem(IMenuItem i_MenuItem)
+        {
+            m_MenuItems.Add(i_MenuItem as MenuItem);
         }
 
         public void Show()
         {
-            Console.WriteLine($"** {m_RootMenu.Title} **");
-            foreach (MenuItem menuItem in m_RootMenu.SubMenuItems)
-            {
-                menuItem.Show();
-            }
-            Console.WriteLine("0. Back");
+
         }
+
+
     }
 }
 
