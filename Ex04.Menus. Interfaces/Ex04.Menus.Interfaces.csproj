@@ -5,7 +5,7 @@
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{73A17D54-7954-4BE6-8E6A-59496BEA93CB}</ProjectGuid>
-    <OutputType>Exe</OutputType>
+    <OutputType>Library</OutputType>
     <RootNamespace>Ex04.Menus.Interfaces</RootNamespace>
     <AssemblyName>Ex04.Menus.Interfaces</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
@@ -32,6 +32,9 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
@@ -39,7 +42,6 @@
     <Compile Include="ActionMenuItem.cs" />
     <Compile Include="ISelectedListener.cs" />
     <Compile Include="MainMenu.cs" />
-    <Compile Include="MenuAction.cs" />
     <Compile Include="MenuItem.cs" />
     <Compile Include="SubMenuItem.cs" />
   </ItemGroup>

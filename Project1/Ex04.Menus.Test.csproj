@@ -36,8 +36,12 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="MenuHandlerInterfaces.cs" />
+    <Compile Include="CountLowerCaseLetters.cs" />
+    <Compile Include="MenuInterfacesHandler.cs" />
     <Compile Include="Program.cs" />
+    <Compile Include="ShowCurrDate.cs" />
+    <Compile Include="ShowCurrTime.cs" />
+    <Compile Include="ShowVersion.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Ex04.Menus. Interfaces\Ex04.Menus.Interfaces.csproj">

@@ -10,8 +10,9 @@ namespace Ex04.Menus.Test
     {
         static void Main()
         {
-            MenuHandlerInterfaces menuInterface = new MenuHandlerInterfaces("Letters and Version");
-            
+            MenuInterfacesHandler interfaceMenu = new MenuInterfacesHandler("Interfaces Main Menu");
+            interfaceMenu.CreateInterfacesMenu();
+            interfaceMenu.Show();
         }
     }
 }
