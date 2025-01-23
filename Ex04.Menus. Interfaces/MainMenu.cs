@@ -1,31 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Ex04.Menus.Interfaces
+﻿namespace Ex04.Menus.Interfaces
 {
-    internal class MainMenu  
+    public class MainMenu
     {
-        private string m_Title;
-        private List<MenuItem> m_MenuItems = new List<MenuItem>();
-        private int m_Depth = 0;
-        MainMenu(string i_Ttitle) 
+        private readonly SubMenuItem r_MainMenu;
+
+        public MainMenu(string i_MainMenuTitle)
         {
-            m_Title = i_Ttitle;
-        }
-        public void AddMenuItem(IMenuItem i_MenuItem)
-        {
-            m_MenuItems.Add(i_MenuItem as MenuItem);
+            r_MainMenu = new SubMenuItem(i_MainMenuTitle, true);
         }
 
+        public void AddMenuItem(string i_MainMenuItemTitle)
+        {
+            r_MainMenu.AddMenuItem(i_MainMenuItemTitle);
+        }
+       
         public void Show()
         {
-
+            r_MainMenu.Show();
         }
-
-
     }
 }
 

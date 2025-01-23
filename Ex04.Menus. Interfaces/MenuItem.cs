@@ -1,28 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Ex04.Menus.Interfaces
+﻿namespace Ex04.Menus.Interfaces
 {
-    internal class MenuItem : IMenuItem
+    public class MenuItem
     {
-        private string m_Name;
-        private int m_Depth;
-        private List<MenuItem> m_MenuItems = new List<MenuItem>();
-        private Action m_Action; // pointer to function
+        private readonly string r_ItemTitle;
 
-        public MenuItem(string i_Name, Action i_Action, int i_Depth)
+        public string ItemTitle
         {
-            m_Name = i_Name;
-            m_Action = i_Action;
-            m_Depth = i_Depth;
+            get { return r_ItemTitle; }
         }
 
-        public void Execute()
+        public MenuItem(string i_Name)
         {
-            m_Action?.Invoke();
+            r_ItemTitle = i_Name;
         }
     }
 }
