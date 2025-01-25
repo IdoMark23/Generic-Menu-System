@@ -9,9 +9,9 @@
             r_MainMenu = new SubMenuItem(i_MainMenuTitle, true);
         }
 
-        public void AddMenuItem(string i_MainMenuItemTitle)
+        public void AddMenuItem(MenuItem i_MainMenuItem)
         {
-            r_MainMenu.AddMenuItem(i_MainMenuItemTitle);
+            r_MainMenu.AddMenuItem(i_MainMenuItem);
         }
        
         public void Show()

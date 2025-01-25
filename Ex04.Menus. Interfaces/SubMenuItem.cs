@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Ex04.Menus.Interfaces
 {
-    internal class SubMenuItem : MenuItem
+    public class SubMenuItem : MenuItem
     {
         private readonly Dictionary<int, MenuItem> r_SubMenuItems = new Dictionary<int, MenuItem>();
         private readonly bool r_isMainMenu;
@@ -13,32 +13,32 @@ namespace Ex04.Menus.Interfaces
             r_isMainMenu = i_IsMainMenu;
         }
 
-        public void AddMenuItem(string i_SubMenuItemTitle)
+        public void AddMenuItem(MenuItem i_SubMenuItem)
         {
-            if(i_SubMenuItemTitle != null)
+            if(i_SubMenuItem != null)
             {
-                r_SubMenuItems.Add(r_SubMenuItems.Count + 1, new MenuItem(i_SubMenuItemTitle));
+                r_SubMenuItems.Add(r_SubMenuItems.Count + 1, i_SubMenuItem);
             }
             else
             {
-                throw new ArgumentException("New menu item must have a title.");
+                throw new ArgumentException("You must create Menu item.");
             }
         }
 
         private void displaySubMenu()
         {
-            Console.Clear();
             Console.WriteLine("** {0} **", ItemTitle);
             string TitleSeperator = new string('-', ItemTitle.Length + 6); 
             Console.WriteLine(TitleSeperator);
 
             foreach (KeyValuePair<int, MenuItem> dictionaryItem in r_SubMenuItems)
             {
-                Console.WriteLine("{0}. {1}", dictionaryItem.Key, dictionaryItem.Value);
+                Console.WriteLine("{0}. {1}", dictionaryItem.Key, dictionaryItem.Value.ItemTitle);
             }
 
             string exitOrBack = r_isMainMenu ? "Exit" : "Back";
             Console.WriteLine("0. {0}", exitOrBack);
+            Console.WriteLine($"Please enter your choice (1-{r_SubMenuItems.Count} or 0 to {exitOrBack})");
         }
 
         private int getUsersMenuSelection()
@@ -48,11 +48,11 @@ namespace Ex04.Menus.Interfaces
 
             if (!int.TryParse(userInput, out userSelection))
             {
-                throw new FormatException("Input is not valid. Please enter a number corresponding to one of the menu options.");
+                throw new FormatException("Input is not valid. Please enter number.");
             }
             else if (userSelection < 0 || userSelection > r_SubMenuItems.Count)
             {
-                throw new FormatException($"Input is not valid. Please enter a number corresponding to one of the menu options (0 - {r_SubMenuItems.Count}).");
+                throw new FormatException($"Input is not valid. Please enter a number in the next range: (0 - {r_SubMenuItems.Count}).");
             }
 
             return userSelection;
@@ -71,6 +71,7 @@ namespace Ex04.Menus.Interfaces
                     if( userSelection == 0)
                     {
                         ExitCurrentSubMenu = true;
+                        Console.Clear();
                     }
                     else
                     {
@@ -79,18 +80,23 @@ namespace Ex04.Menus.Interfaces
                         if(currentMenuItem is SubMenuItem)
                         {
                             SubMenuItem currentSubMenuItem = (SubMenuItem)currentMenuItem;
+                            Console.Clear();
                             currentSubMenuItem.Show();
                         }
                         else if(currentMenuItem is ActionMenuItem)
                         {
                             ActionMenuItem currentActionMenuItem = (ActionMenuItem)currentMenuItem;
+                            Console.Clear();
                             currentActionMenuItem.NotifyListeners();
+                            Console.WriteLine(Environment.NewLine);
                         }
                     } 
                 }
                 catch (Exception ex)
                 {
+                    Console.Clear();
                     Console.WriteLine(ex.Message);
+                    Console.WriteLine(Environment.NewLine);
                 }
             }
         }

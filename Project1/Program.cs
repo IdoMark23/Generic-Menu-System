@@ -6,12 +6,17 @@ using System.Threading.Tasks;
 
 namespace Ex04.Menus.Test
 {
-    internal class Program
+    public class Program
     {
         static void Main()
         {
-            MenuHandlerInterfaces menuInterface = new MenuHandlerInterfaces("Letters and Version");
-            
+            InterfacesMenuHandler interfaceMenu = new InterfacesMenuHandler("Interfaces Main Menu");
+            interfaceMenu.InitializeInterfacesMenu();
+            interfaceMenu.Show();
+
+            EventMenuHandler eventMenu = new EventMenuHandler("Event Main Menu");
+            eventMenu.InitializeEventsMenu();
+            eventMenu.Show();
         }
     }
 }
