@@ -37,7 +37,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CountLowerCaseLetters.cs" />
-    <Compile Include="MenuInterfacesHandler.cs" />
+    <Compile Include="EventMenuHandler.cs" />
+    <Compile Include="InterfacesMenuHandler.cs" />
+    <Compile Include="AvailableMenuMethods.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="ShowCurrDate.cs" />
     <Compile Include="ShowCurrTime.cs" />
