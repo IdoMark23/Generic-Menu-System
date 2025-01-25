@@ -2,7 +2,6 @@
 
 namespace Ex04.Menus.Test
 {
-  
     internal class MenuHandlerInterfaces
     {
         private MainMenu m_MainMenuInterfaces;
